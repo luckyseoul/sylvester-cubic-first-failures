@@ -48,3 +48,40 @@ for ax,m in zip(axs,(19,557)):
 axs[1].text(-11.3,0.3,"no integer solutions anywhere\n(nor for 3·557 = 1671)",color=AMBER,fontsize=9,bbox=dict(facecolor="white",edgecolor="none",pad=2))
 fig.tight_layout(); fig.savefig(out/"fig2_curves.png"); plt.close(fig)
 print("ok")
+
+# Figure 3: the finite check behind "557 is never reached", drawn as a 72 x 72 grid
+M=9*19*37*73; MODS=(9,19,37,73)
+def mul(a,b):
+    d=[0]*5
+    for i in range(3):
+        for j in range(3): d[i+j]+=a[i]*b[j]
+    c0,c1,c2=d[0]-d[3],d[1]+3*d[3]-d[4],d[2]+3*d[4]
+    return [c0%M,c1%M,c2%M]
+TH=[0,1,0]; TH1=[-1%M,1,0]
+pw=lambda b:[x for x in [[1,0,0]] for _ in [0]] 
+thp=[[1,0,0]]; t1p=[[1,0,0]]
+for _ in range(71): thp.append(mul(thp[-1],TH)); t1p.append(mul(t1p[-1],TH1))
+g=[5,-1%M,2]   # a generator of the prime ideal above 557 (norm 557)
+fig,axs=plt.subplots(1,2,figsize=(9.5,4.9),dpi=160)
+cmap=matplotlib.colors.ListedColormap([TEAL,AMBER,"#8aa5b8",INK,"#ff0000"])
+for ax,e in zip(axs,(0,1)):
+    base=g if e==0 else mul(g,[-1%M,-1%M,0])
+    grid=np.zeros((72,72),dtype=int)
+    for a in range(72):
+        ba=mul(base,thp[a])
+        for b in range(72):
+            c2=mul(ba,t1p[b])[2]
+            grid[a,b]=next((i for i,q in enumerate(MODS) if c2%q),4)
+    assert (grid<4).all()
+    ax.imshow(grid,cmap=cmap,vmin=0,vmax=4,interpolation="nearest")
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(f"sign choice {e+1} of 2",fontsize=10)
+    for s in ax.spines.values(): s.set_visible(False)
+from matplotlib.patches import Patch
+fig.legend(handles=[Patch(color=c,label=f"ruled out mod {q}") for c,q in zip([TEAL,AMBER,"#8aa5b8",INK],MODS)],
+           loc="lower center",ncol=4,frameon=False,fontsize=9)
+fig.suptitle("Every one of the 2 × 72 × 72 candidate shapes for a solution of F = 557 fails a remainder test",
+             x=0.02,ha="left",fontweight="bold",fontsize=11)
+fig.text(0.02,0.885,"No square is blank, so no integer pair (x, y) gives 557.",fontsize=9.5,color=SOFT)
+fig.tight_layout(rect=(0,0.06,1,0.9)); fig.savefig(out/"fig3_certificate_grid.png"); plt.close(fig)
+print("fig3 ok")

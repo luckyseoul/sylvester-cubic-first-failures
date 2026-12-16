@@ -24,12 +24,30 @@ Sylvester looked at the expression F(x, y) = x³ − 3xy² + y³ for whole numbe
 
 ![The curve F = 19 passes through integer points; F = 557 does not](figures/fig2_curves.png)
 
+### How a "no" is proved
+
+Showing that something is a value of F only needs one example. Showing that it is never a value needs an argument that covers infinitely many pairs (x, y) at once. Here is how that infinite search is cut down to a finite one.
+
+```mermaid
+flowchart TD
+  A["Suppose F(x, y) = 557"] --> B["Then x − θy has 'size' (norm) 557<br/>in the number system Z[θ], θ³ − 3θ + 1 = 0"]
+  B --> C["Every element of size 557 is a fixed<br/>element times a unit: ± θ^a (θ − 1)^b"]
+  C --> D["x − θy has no θ² part,<br/>so that unit times the fixed element<br/>must have θ² coefficient 0"]
+  D --> E["Units repeat with period 72<br/>after taking remainders mod 9·19·37·73"]
+  E --> F["Check all 2 × 72 × 72 choices"]
+  F --> G["None has θ² coefficient 0<br/>so no (x, y) exists"]
+```
+
+The grid below is that check for 557. Each square is one choice of the exponents a and b, and its colour says which remainder test rules it out.
+
+![The finite check for 557: every square is ruled out](figures/fig3_certificate_grid.png)
+
 ## Files
 
 | Path | Contents |
 |---|---|
 | `sylvester-cubic-first-failures.pdf` / `.tex` | the note |
-| `figures/` | the two figures and `make_figures.py` |
+| `figures/` | the three figures and `make_figures.py` |
 | `scripts/sylvester.py` | class number, unit basis, θ^72 = 1 modulo M, all 26 certificate counts |
 | `scripts/cert_sanity.py` | checks the test finds represented targets |
 | `scripts/sylvester2.py` | independent check with PARI/GP's unconditional Thue solver |
