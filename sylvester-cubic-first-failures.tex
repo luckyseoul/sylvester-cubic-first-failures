@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.85in,bottom=0.75in,left=0.95in,right=0.95in,headsep=14pt,headheight=14pt,footskip=26pt]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{22,46,67}
+\definecolor{teal}{RGB}{7,107,103}
+\definecolor{soft}{RGB}{88,104,118}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\notesection}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{ink}\hrule height 0.4pt}}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}\MakeUppercase{\notesection}}
+\fancyhead[R]{\sffamily\small\color{soft}RESEARCH NOTE\quad/\quad 16 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Independent draft \ $\cdot$ \ Historical priority unverified}
+\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
+\newcounter{secn}
+\newcommand{\pagetitle}[1]{\par\needspace{8\baselineskip}\vspace{12pt}\refstepcounter{secn}{\sffamily\bfseries\Large\color{ink}\arabic{secn}\quad #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\needspace{5\baselineskip}\vspace{4pt}{\sffamily\bfseries\color{teal}#1\par}}
+\newcommand{\pagenote}[1]{}
+\newcommand{\thm}{\textbf{Theorem.}\ }
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\hh}{\widehat h}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\NOR}{\operatorname{NOR}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\usepackage{needspace}
+\newcommand{\notetitle}[2]{{\raggedright\sffamily\bfseries\huge\color{ink}#1\par}\vspace{8pt}{\small\color{soft}\sffamily 16 December 2026\par}\vspace{10pt}
+{\setlength{\leftskip}{1.5em}\setlength{\rightskip}{1.5em}\small\textbf{Abstract.}\ #2\par}\vspace{4pt}}
+\newcommand{\notesrefs}[2]{\par\vspace{12pt}{\sffamily\bfseries\Large\color{ink}Notes\par}\vspace{2pt}{\small #1\par}\vspace{6pt}{\sffamily\bfseries\large\color{ink}References\par}\vspace{2pt}{\small\begin{enumerate}\setlength{\itemsep}{1pt}#2\end{enumerate}\par}}
+
+\begin{document}
+\renewcommand{\notesection}{Sylvester's cubic}
+\thispagestyle{fancy}
+\notetitle{The first failures of Sylvester's 1879 cubic-form prediction}{Sylvester observed that for small primes $n\equiv\pm1\bmod18$ one of $n,3n$ is a value of $x^3-3xy^2+y^3$, and proposed the analogous pattern for squares and products. This note certifies the first failures: $557$ among primes, $53^2$ among squares, and $19\cdot197$ among products of distinct eligible primes. A finite residue computation in $\Z[\theta]$ modulo $M=9\cdot19\cdot37\cdot73$ rules out every unit exponent. Each excluded value is solvable modulo every integer, so no congruence test sees these failures. A final theorem bounds the represented values $3^en^k$ uniformly in the exponent.}
+\pagetitle{Sylvester's observation}
+Call a prime eligible if it is $\pm1\bmod 18$. J.~J.~Sylvester observed that for small eligible primes $n$, one of $n,3n$ was an integral value of
+\[ F(x,y)=x^3-3xy^2+y^3. \]
+He also proposed the analogous pattern for squares and products. His footnote singled out $557$, $593$ and $53^2$ as missing. All three are impossible over $\Z$.
+
+\begin{center}
+\begin{tabular}{l r r}
+\toprule
+Target $n$ & Least failure & Excluded values of $F$\\
+\midrule
+Eligible prime & 557 & 557,\ 1671\\
+Square of an eligible prime & $53^2$ & 2809,\ 8427\\
+Product of distinct eligible primes & $19\cdot197$ & 3743,\ 11229\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Known counts of values of binary forms already imply failure for almost all eligible primes. The point here is to certify the first failures. Sylvester also discussed rational inputs and sums of rational cubes. The exclusions here are integral only.
+
+\sub{Why a finite computation suffices}
+Take $\theta^3-3\theta+1=0$ and $R=\Z[\theta]$. Then $F(x,y)=N(x-\theta y)$. We use the facts collected in Selmer, \S8.1. The ring is the full ring of integers of class number one. Its units are $\pm\theta^a(\theta-1)^b$. An eligible prime splits into three primes cycled by $\tau(\theta)=\theta^2-2=(\theta-1)/\theta$. The unique prime above 3 has generator $\delta=-1-\theta$ of norm 3.
+
+All tested targets $3^en$, $e=0,1$, are cube-free. Thus $x,y$ would be coprime. For each $p\mid n$, at most one prime above $p$ can divide $x-\theta y$, since $y$ is invertible modulo $p$ and only the root $\theta\equiv x/y$ works, and one must since $p\mid N(x-\theta y)$. The linear expression stays linear under $\theta\tau(x-\theta y)=y+\theta(x-y)$, so we may fix one such prime by conjugation. Up to sign we must have
+\[ x'-\theta y'=B\delta^e\theta^a(\theta-1)^b. \]
+Here $B$ is a generator $\pi_p$ of norm $p$, its square for $p^2$, or $\pi_{197}\tau^i(\pi_{19})$ for $0\le i<3$. Section~2 gives the check on the coefficient of $\theta^2$.
+
+\sub{Why focus on explicit exceptions?}
+The form has discriminant 81. By the counting theorem of Stewart and Xiao the number of integers of absolute value at most $3X$ represented by this form is $O(X^{2/3})$. The prime number theorem in arithmetic progressions gives $\sim X/(3\log X)$ eligible primes through $X$. A represented value can account for at most two possible targets, so the proportion of successful primes tends to zero. This comparison alone cannot decide Sylvester's particular examples.
+
+
+
+\pagetitle{Why no larger search can help}
+Triples denote coefficients of $1,\theta,\theta^2$. The program checks each generator's norm by computing the determinant of multiplication in this basis.
+\begin{center}
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$p$ & $\pi_p$ & $p$ & $\pi_p$ & $p$ & $\pi_p$\\
+\midrule
+557 & $(5,-1,2)$ & 593 & $(2,-1,5)$ & 647 & $(3,-1,4)$\\
+773 & $(4,2,3)$ & 881 & $(2,2,5)$ & 991 & $(5,4,3)$\\
+53 & $(2,1,1)$ & 71 & $(1,1,2)$ & 73 & $(1,2,2)$\\
+89 & $(1,-1,3)$ & 19 & $(1,1,1)$ & 197 & $(4,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In $R/MR$ with $M=9\cdot19\cdot37\cdot73$, direct multiplication verifies $\theta^{72}=(\theta-1)^{72}=1$. Thus every possible pair of integer exponents, including negative exponents, reduces to a pair in $\{0,\dots,71\}^2$. For each of the $2(6+4+3)=26$ choices of base and $e$, the verifier obtains
+\[ \#\{(a,b)\bmod 72:\ [\theta^2]B\delta^e\theta^a(\theta-1)^b=0\bmod M\}=0. \]
+This rules out all the proposed integral values. The script separately verifies witnesses for every smaller eligible target in each category. Of the 56 eligible primes up to 1000 only $557,593,647,773,881,991$ fail. The first failure in the $+1$ class is 991. Among products with repetition of the first seven eligible primes exactly $53^2,71^2,73^2,89^2$ fail.
+
+\sub{Why testing the original equation modulo integers misses this}
+For each excluded $m=3^en$, the equation $F(x,y)=m$ has solutions modulo \emph{every} positive integer. It suffices to solve it over every $\ell$-adic integer ring.
+
+At $\ell\mid n$, lift a simple root of $F(X,1)$ modulo $\ell$ to a root of $F(X,1)-m$. At 3, $n\equiv\pm1\bmod 9$ is a unit cube $c^3$ over $\Z_3$. For the positive sign, expand $(1+3z)^3$ and solve $z+3z^2+3z^3=(n-1)/9$ by Hensel lifting. Use negation for the other sign. Now $F(c,0)=n$ and $F(-c,c)=3n$.
+
+Away from $3n$, $F(X,Y)=mZ^3$ is a smooth plane cubic since the binary discriminant is 81. For $\ell\ge11$ the Hasse bound gives more than three points, so one lies off $Z=0$. For $\ell=2,5$ every unit is a cube modulo $\ell$. For 7, $F(x,1)$ at $x=0,3,-1$ gives $1,5,3$ modulo 7, covering every unit up to sign. Each affine solution lifts, since $xF_x+yF_y=3F=3m$ is a unit there, so $F_x$ and $F_y$ do not both vanish. The Chinese remainder theorem finishes the proof.
+
+\sub{What changes in the certificate}
+The residue test uses a global restriction on the factorization of an algebraic integer. A solution of the original polynomial congruence need not have that factorization. This is why ruling out all unit exponents modulo 72 is stronger than testing the original equation modulo $M$.
+
+
+
+\pagetitle{A bound uniform in the exponent}
+\thm Fix $A,\varepsilon>0$. Among $1\le n\le X$, at most $O_{A,\varepsilon}(X^{2/3+\varepsilon})$ have
+\[ F(x,y)=3^en^k,\qquad \gcd(x,y)=1,\quad e\in\{0,1\},\quad 1\le k\le(\log X)^A. \]
+This bound counts the union over the exponents. For $k=1$ it is already the Stewart--Xiao bound; the content is the uniformity in $k$. For fixed $k\ge2$ it is far from sharp (for $k=2$ the condition is a conic in the coefficients of $\beta$ below).
+
+\sub{A generator in a bounded region}
+Write $x-\theta y=\eta\delta^e\beta^k$ with $\eta$ a unit and $|N\beta|=n$. For $k=1$ just divide out $\delta^e$. For $k\ge2$, $3\nmid n$ since $3\mid F$ forces $x=-y+3h$ and $F\equiv3y^3\bmod 9$. Every other prime dividing $n$ splits since the cubic has a root modulo that prime and inert primes have none. As in Section~1, only one prime ideal above it occurs. The remaining ideal is therefore a $k$th power, and class number one gives $\beta$. Multiplying by a unit, arrange all three conjugates to be $O(X^{1/3})$ in absolute value. Indeed their log magnitudes minus $\frac13\log n$ lie in the sum-zero plane, and the two fundamental log units span a lattice there. Rounding in that basis leaves bounded coordinates. The fixed inverse embedding matrix gives the same bound for the three integral coefficients.
+
+\sub{Counting residues}
+Fix a multiple $m$ of 18. Take primes $\ell\equiv1\bmod m$ up to $z=\frac13\varphi(m)\log X$. Their product is $R_0=X^{1/3+o(1)}$ by the prime number theorem in fixed progressions. All split, so unit exponents can be reduced modulo $L=m\,\lcm(1,\dots,\lfloor z/m\rfloor)$, with $\log L\le z/m+o(z)$ by the prime number theorem. There are at most $2L^2$ unit residues.
+
+Fix $k,e,\eta$. In the three evaluation coordinates of $\beta\bmod\ell$, the vanishing of $[\theta^2]\eta\delta^e\beta^k$ reads $\sum c_ib_i^k=0$ with all $c_i\ne0$ by Lagrange interpolation at distinct roots. Fixing two coordinates leaves at most $\gcd(k,\ell-1)$ choices for the last, even when its required power is zero. The number of residues modulo $R_0$ is at most $R_0^2\prod_\ell\gcd(k,\ell-1)$.
+
+\sub{Controlling the common divisors}
+Uniformly in $k$, the log of the product of gcds is $o(z)$. Indeed each $\log\gcd(k,\ell-1)$ is the sum of $\log q$ over prime powers $q^i$ dividing both. Put $B=(\log z)^2$. Powers above $B$ contribute at most $z\log k/B+\log k=o(z)$ in total by counting multiples. The rest contribute at most $\sum_\ell g(\ell-1)$ where $g(n)=\sum_{d\mid n,\ 2\le d\le B}\log d$. Now
+\[ \sum_{n\le z}g(n)^2\le z(\log B)^2\sum_{d,e\le B}\frac{\gcd(d,e)}{de}\le z(\log B)^2(1+\log B)^3 \]
+by writing $d,e$ as their gcd times coprime factors. Cauchy--Schwarz and $\pi(z)\ll z/\log z$ give $o(z)$ for the required sum.
+
+Each residue triple has $X^{o(1)}$ lifts in our box. The union over units, $e$ and $k$ has $X^{2/3+2\varphi(m)/(3m)+o(1)}$ choices for $\beta$, each fixing $n$. Including enough small primes in $m$ gives $2\varphi(m)/(3m)<\varepsilon$, as claimed.
+\notesrefs{The prediction and footnote are in Sylvester [1]; the field facts are those collected in Selmer [2], and each was also checked directly in PARI/GP (class number certified). The counting background is Stewart and Xiao [3]. In the source bundle, \texttt{verify\_sylvester.py} checks the reduced exponent pairs and exact witnesses, and \texttt{Sylvester\_1879.md} gives an elementary verification of the units used in the exclusions. An unconditional Thue-equation solver (PARI/GP) gives the same list of failures. In Section~3, $\varphi$ is Euler's totient, all asymptotics take $X$ to infinity after fixing $A,m$, and the last step uses the divergence of the sum of reciprocals of primes. No assertion is made that these are the earliest proofs. The arguments have not been peer reviewed.}{\item J.~J.~Sylvester, On certain ternary cubic-form equations (1879), reprint pp.~315--317 and notes.
+\item E.~S.~Selmer, The Diophantine equation $ax^3+by^3+cz^3=0$, \emph{Acta Mathematica} 85 (1951), equations 8.1.4--8.1.10.
+\item C.~L.~Stewart and S.~Y.~Xiao, On the representation of integers by binary forms, Theorem~1.1.
+}
+\end{document}

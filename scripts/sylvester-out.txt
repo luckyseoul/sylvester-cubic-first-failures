@@ -1,0 +1,49 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+disc 81 class number 1 cert 1
+fund units [Mod(t^2 - 2, t^3 - 3*t + 1), Mod(t^2 + t - 2, t^3 - 3*t + 1)]
+theta in fu basis [-1, -1, 0]~   theta-1 in fu basis [0, -1, 0]~
+557 (5, -1, 2) norm 557
+593 (2, -1, 5) norm 593
+647 (3, -1, 4) norm 647
+773 (4, 2, 3) norm 773
+881 (2, 2, 5) norm 881
+991 (5, 4, 3) norm 991
+53 (2, 1, 1) norm 53
+71 (1, 1, 2) norm 71
+73 (1, 2, 2) norm 73
+89 (1, -1, 3) norm 89
+19 (1, 1, 1) norm 19
+197 (4, 0, 1) norm 197
+norm delta 3
+theta^72 mod M: [0, 0, 1]   (theta-1)^72 mod M: [0, 0, 1]  M= 461871
+mod 9 order theta 18 order theta-1 9
+mod 19 order theta 18 order theta-1 18
+mod 37 order theta 36 order theta-1 36
+mod 73 order theta 72 order theta-1 72
+pi_557 e=0: zero-count 0
+pi_557 e=1: zero-count 0
+pi_593 e=0: zero-count 0
+pi_593 e=1: zero-count 0
+pi_647 e=0: zero-count 0
+pi_647 e=1: zero-count 0
+pi_773 e=0: zero-count 0
+pi_773 e=1: zero-count 0
+pi_881 e=0: zero-count 0
+pi_881 e=1: zero-count 0
+pi_991 e=0: zero-count 0
+pi_991 e=1: zero-count 0
+pi_53^2 e=0: zero-count 0
+pi_53^2 e=1: zero-count 0
+pi_71^2 e=0: zero-count 0
+pi_71^2 e=1: zero-count 0
+pi_73^2 e=0: zero-count 0
+pi_73^2 e=1: zero-count 0
+pi_89^2 e=0: zero-count 0
+pi_89^2 e=1: zero-count 0
+pi_197*tau^0(pi_19) e=0: zero-count 0
+pi_197*tau^0(pi_19) e=1: zero-count 0
+pi_197*tau^1(pi_19) e=0: zero-count 0
+pi_197*tau^1(pi_19) e=1: zero-count 0
+pi_197*tau^2(pi_19) e=0: zero-count 0
+pi_197*tau^2(pi_19) e=1: zero-count 0
+choices checked: 26
